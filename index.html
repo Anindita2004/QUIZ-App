@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Quiz App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="./styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Quiz</h1>
+    <a class="skip-link" href="#main">Skip to main</a>
+  </header>
+
+  <main id="main" role="main">
+    <section id="start" class="panel" aria-labelledby="start-title">
+      <h2 id="start-title">Quiz Settings</h2>
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="all">All Topics</option>
+            <option value="js">JavaScript</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="questionCount">Questions</label>
+          <select id="questionCount">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="timeLimit">Time</label>
+          <select id="timeLimit">
+            <option value="60">60s</option>
+            <option value="90" selected>90s</option>
+          </select>
+        </div>
+      </div>
+      <div class="toggle-group">
+          <input type="checkbox" id="immediateFeedback" checked>
+          <label for="immediateFeedback">Show immediate feedback</label>
+      </div>
+      <div class="start-actions">
+        <button id="startBtn" class="btn btn-primary">Start Quiz</button>
+      </div>
+      <section aria-labelledby="highscores-title">
+        <div class="highscores-header">
+            <h3 id="highscores-title">High Scores</h3>
+            <button id="clearScoresBtn" class="btn-text">Clear Scores</button>
+        </div>
+        <ol id="highscoresList" class="list"></ol>
+      </section>
+    </section>
+
+    <section id="quiz" class="panel" hidden aria-labelledby="quiz-title">
+      <div class="quiz-bar">
+        <div id="progress" aria-live="polite">Q 1/10</div>
+        <div id="timer" aria-live="polite" aria-atomic="true">Time: 90</div>
+      </div>
+      <div class="progress-bar-container">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <form id="questionForm">
+        <fieldset>
+          <legend id="questionText">Question text goes here...</legend>
+          <div id="answers" role="radiogroup" aria-labelledby="questionText"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="nextBtn" class="btn" type="button">Next</button>
+        </div>
+      </form>
+    </section>
+
+
+    <section id="result" class="panel" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Quiz Complete!</h2>
+      <p id="resultText">Your score: 0/0</p>
+      <div class="save">
+        <input id="playerName" type="text" maxlength="20" placeholder="Enter your name" />
+        <button id="saveScoreBtn" class="btn" type="button">Save Score</button>
+      </div>
+      <div class="actions">
+        <button id="reviewBtn" class="btn btn-secondary" type="button">Review Answers</button>
+        <button id="playAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+        <button id="homeBtn" class="btn btn-secondary" type="button">Home</button>
+      </div>
+    </section>
+
+   
+    <section id="review" class="panel" hidden aria-labelledby="review-title">
+        <h2 id="review-title">Review Your Answers</h2>
+        <div id="reviewContent"></div>
+        <div class="actions">
+            <button id="playAgainFromReviewBtn" class="btn btn-primary">Play Again</button>
+            <button id="backToStartBtn" class="btn btn-secondary">Back to Home</button>
+        </div>
+    </section>
+
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

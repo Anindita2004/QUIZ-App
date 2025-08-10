@@ -1,0 +1,117 @@
+/*
+  "Cute" Theme - Lavender & Pink
+*/
+:root {
+  --font-family: 'Inter', sans-serif;
+  --bg: #f9f7ff;
+  --panel: #ffffff;
+  --text: #4a4e69;
+  --muted: #9a8c98;
+  --primary: #9d4edd;
+  --primary-hover: #7b2cbf;
+  --correct: #52b788;
+  --incorrect: #ff758f;
+  --border: #e0d8f0;
+  --shadow: rgba(157, 78, 221, 0.1);
+  --radius: 12px;
+  --spacing: 24px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+  line-height: 1.6;
+}
+
+main { max-width: 800px; margin: 0 auto; padding: var(--spacing); }
+h1, h2, h3 { font-weight: 600; margin-top: 0; }
+.site-header h1 { font-size: 2rem; color: var(--text); text-align: center; margin-bottom: var(--spacing); }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; background: var(--primary); color: #fff; padding: 8px 12px; border-radius: var(--radius); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: calc(var(--spacing) * 1.5);
+  margin-bottom: var(--spacing);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing); margin-bottom: var(--spacing); }
+.control-group label { display: block; font-weight: 500; margin-bottom: 8px; color: var(--muted); }
+.toggle-group { display: flex; align-items: center; gap: 10px; margin-bottom: var(--spacing); }
+select, input[type="text"], input[type="checkbox"] { font-family: inherit; font-size: 1rem; }
+select, input[type="text"] { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.start-actions { text-align: center; }
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--border); color: var(--text); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { background: var(--muted); cursor: not-allowed; }
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.btn-text:hover {
+  text-decoration: underline;
+}
+
+.quiz-bar { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--muted); }
+.progress-bar-container { width: 100%; background: #e9ecef; border-radius: 5px; height: 10px; margin-bottom: var(--spacing); }
+.progress-bar { height: 100%; width: 0%; background: var(--primary); border-radius: 5px; transition: width 0.3s ease; }
+
+fieldset { border: none; padding: 0; margin: 0; }
+legend { font-size: 1.5rem; margin-bottom: var(--spacing); }
+#answers { display: grid; gap: 16px; }
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.answer:hover { border-color: var(--primary); background: #fdf7ff; }
+.answer.selected { border-color: var(--primary); }
+.answer.correct { border-color: var(--correct); background: rgba(82, 183, 136, 0.1); }
+.answer.incorrect { border-color: var(--incorrect); background: rgba(255, 117, 143, 0.1); }
+
+.actions { margin-top: var(--spacing); text-align: right; }
+.save { display: flex; gap: 10px; margin: var(--spacing) 0; }
+.save input { flex-grow: 1; }
+
+.highscores-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing);
+}
+
+#reviewContent .review-item { border-bottom: 1px solid var(--border); padding-bottom: var(--spacing); margin-bottom: var(--spacing); }
+#reviewContent .review-item:last-child { border-bottom: none; }
+#reviewContent p { margin: 4px 0; }
+#reviewContent .review-question { font-weight: 600; }
+
+.list { margin: 0; padding-left: 24px; }
